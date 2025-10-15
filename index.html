@@ -2,19 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Simple Voting DApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phased Election Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
 </head>
 <body>
-    <h2>Vote for Candidates</h2>
-    <select id="candidateSelect"></select>
-    <button onclick="vote()">Vote</button>
-    <div id="status"></div>
-    <h3>Results</h3>
-    <ul id="results"></ul>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><i class="fas fa-landmark"></i> Phased Election</h1>
+            <div id="connection-status" class="connection-status disconnected">
+                <i class="fas fa-circle"></i>
+                <span id="connection-text">Not Connected</span>
+                <span id="wallet-address"></span>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="card vote-card">
+                <h3><i class="fas fa-person-booth"></i> Electorial Action</h3>
+                <div id="action-panel">
+                    <div class="placeholder">Connecting to the blockchain...</div>
+                </div>
+                <div id="status"></div>
+            </div>
+
+            <div class="card results-card">
+                <h3><i class="fas fa-poll"></i> Election Status</h3>
+                <div id="results-panel">
+                    <div class="placeholder">Awaiting election state...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
     <script src="https://cdn.jsdelivr.net/npm/ethers@6.7.0/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
-
-
